@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PectinLab poster structures in 3D</title>
+<meta name="description" content="Interactive 3D molecular viewer for the final PectinLab computational structures: pectin tetramers, diclofenac conformers, graphene oxide and their binary and ternary complexes. Pick a structure from the grouped list to rotate it, see hydrogen bonds drawn from the coordinates, and read its energies and validation status. Structures used in the report and poster figures are starred and highlighted so they can be ticked off as checked.">
+<meta name="theme-color" content="#f6f6f3">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22%3E%3Ctext y=%22.9em%22 font-size=%2290%22%3E%E2%9A%9B%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header>
+<h1>Pectin, graphene oxide and diclofenac: the poster structures in 3D</h1>
+<p>Every structure on our poster, with the same name. Tap a name, then drag to turn it, and pinch or scroll to zoom. Dashed lines are hydrogen bonds, with their length in Å. Jazan University, Department of Physical Sciences, undergraduate research project.</p>
+<div class="kpis"><span class="kpi">Structures <b id="k1"></b></span><span class="kpi">★ selected <b id="k2"></b></span><span class="kpi">Checked <b id="k3"></b></span></div>
+</header>
+<main>
+<nav id="list"><div class="ctl"><input id="search" placeholder="Filter structures…" aria-label="Filter structures">
+<label><input type="checkbox" id="onlystar"> Show only ★ selected structures</label><span class="prog" id="prog"></span></div><div id="items"></div>
+<details><summary>Unresolved and deferred calculations (not shown as structures)</summary><table id="unres"><thead><tr><th>System</th><th>Status</th><th>Reason</th></tr></thead><tbody></tbody></table></details></nav>
+<section id="stage">
+<div id="tools">
+<select id="style" aria-label="Display style"><option value="bs">Ball and stick</option><option value="stick">Sticks</option><option value="sphere">Space filling</option></select>
+<select id="colour" aria-label="Carbon colouring"><option value="frag">Carbon by component</option><option value="elem">Element colours</option></select>
+<label><input type="checkbox" id="showhb" checked> H-bonds</label>
+<button id="spin">Spin</button><button id="reset">Reset view</button>
+</div>
+<div id="v"></div>
+<div id="legend"></div>
+</section>
+<aside id="info"></aside>
+</main>
+<footer>All structures were optimized with GFN2-xTB in implicit water (ALPB), except the two oxide starting models under Future work, which were not optimized. Energies are electronic binding energies from a computational screen, not measured adsorption, and GO-containing values are provisional. E_bind = overall binding; ΔE_bind(DCF) = binding of DCF to an already formed pectin–GO pair.</footer>
+<script src="js/3Dmol-min.js"></script>
+<script src="data/structures.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
